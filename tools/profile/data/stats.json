@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "year": 2026,
   "created_at": "2015-11-04T17:17:13Z",
   "stars": 362,
   "forks": 156,
   "followers": 225,
-  "commits_year": 187,
-  "commits_all": 492,
-  "prs": 251,
-  "prs_merged": 236,
+  "commits_year": 205,
+  "commits_all": 510,
+  "prs": 262,
+  "prs_merged": 246,
   "streak_current": 2,
   "streak_longest": 4,
   "hackathon_wins": 0,
   "languages": {
-    "TypeScript": 32006073,
-    "JavaScript": 5756568,
+    "TypeScript": 32043713,
+    "JavaScript": 5789561,
     "HTML": 5438799,
-    "Vue": 1057238,
+    "Vue": 1072393,
     "Python": 230459,
     "CSS": 228691,
     "Swift": 205961,
@@ -73,6 +73,6 @@
     "skills": 0,
     "scripts": 0
   },
-  "contributions_year": 374,
-  "contributions_all": 1019
+  "contributions_year": 403,
+  "contributions_all": 1048
 }
