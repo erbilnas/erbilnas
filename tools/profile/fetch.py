@@ -270,6 +270,42 @@ def fetch_skills():
     return out
 
 
+
+# ─────────────────────────── GitHub star lists ─────────────────────────
+LISTS_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    lists(first: 50) {
+      nodes {
+        name
+        description
+        slug
+        isPrivate
+        createdAt
+        items { totalCount }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch_lists(token):
+    """Public user star lists, oldest first, with live repository counts."""
+    nodes = graphql(token, LISTS_QUERY, {"login": USER})["user"]["lists"]["nodes"]
+    public = [n for n in nodes if not n["isPrivate"]]
+    public.sort(key=lambda n: n["createdAt"])
+    if not public:
+        raise RuntimeError("no public star lists returned")
+    return [{
+        "name": n["name"],
+        "description": n["description"] or "",
+        "slug": n["slug"],
+        "count": n["items"]["totalCount"],
+        "url": f"https://github.com/stars/{USER}/lists/{n['slug']}",
+    } for n in public]
+
+
 # ──────────────────────────────── main ─────────────────────────────────
 def main():
     today = datetime.datetime.now(datetime.timezone.utc).date()
@@ -289,6 +325,14 @@ def main():
             warn(f"GitHub fetch failed, keeping previous stats: {ex}")
     else:
         warn("No PROFILE_TOKEN or GITHUB_TOKEN set, skipping GitHub")
+
+    if token:
+        try:
+            lists = fetch_lists(token)
+            save("lists.json", lists)
+            print(f"lists: ok ({len(lists)} public)")
+        except Exception as ex:  # noqa: BLE001
+            warn(f"Star lists fetch failed, keeping previous lists.json: {ex}")
 
     # Optional DEV Community sync. Disabled unless DEV_API_KEY is set — this profile
     # has no DEV writing section, and public username lookups can inherit stale tiles.

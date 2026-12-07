@@ -277,6 +277,92 @@ def build_card(p, side, delay, stars=None):
 
 
 
+# ────────────────────────────── starred lists ─────────────────────────
+LIST_H = 80
+EMOJI_DIR = HERE / "emoji"
+
+
+def split_list_name(name):
+    """Leading emoji grapheme (possibly with a variation selector) and the title."""
+    parts = name.split(" ", 1)
+    if len(parts) == 2 and any(ord(c) > 127 for c in parts[0]):
+        return parts[0], parts[1]
+    return "", name
+
+
+def twemoji_inner(emoji):
+    """Inline a committed Twemoji SVG so emoji render inside <img> (no webfonts)."""
+    codes = ["-".join(f"{ord(c):x}" for c in emoji)]
+    stripped = "-".join(f"{ord(c):x}" for c in emoji if ord(c) != 0xFE0F)
+    if stripped not in codes:
+        codes.append(stripped)
+    for code in codes:
+        path = EMOJI_DIR / f"{code}.svg"
+        if path.exists():
+            raw = path.read_text()
+            inner = raw[raw.find(">") + 1:]
+            inner = inner.rsplit("</svg>", 1)[0].strip()
+            return inner
+    return ""
+
+
+def load_lists():
+    path = DATA / "lists.json"
+    if not path.exists():
+        return []
+    return json.loads(path.read_text())
+
+
+def build_lists_head(lists):
+    n = len(lists)
+    repos = sum(item.get("count", 0) for item in lists)
+    h = 120
+    body = heading(44, "starred", "// 05") + f'''
+<g class="ln" style="animation-delay:.2s"><text x="{X}" y="96" class="dim"><tspan class="gr">$</tspan> gh star --lists <tspan fill="#484f58"># {n} public · {repos} repos</tspan></text></g>'''
+    return slice_svg(h, body, title="Starred lists",
+                     desc=f"{n} public GitHub star lists, {repos} repositories.",
+                     text=f"~/starred// 05$ gh star --lists # {n} public · {repos} repos")
+
+
+def build_list_card(item, side, delay):
+    emoji, title = split_list_name(item["name"])
+    count = int(item.get("count", 0))
+    x0 = 52 if side == "L" else 10
+    cw, y0, ch = 378, 12, 56
+    pad = 16
+    tx = x0 + pad
+    cut = 12
+    box = f"M{x0} {y0}H{x0+cw-cut}L{x0+cw} {y0+cut}V{y0+ch}H{x0+cut}L{x0} {y0+ch-cut}Z"
+    count_label = f"{count} repo" if count == 1 else f"{count} repos"
+    glyph = 20
+    scale = glyph / 36
+    ex, ey = tx, y0 + (ch - glyph) / 2
+    inner = twemoji_inner(emoji)
+    emo = (f'<g transform="translate({ex:.1f} {ey:.1f}) scale({scale:.4f})">{inner}</g>'
+           if inner else "")
+    name_x = tx + (28 if inner else 0)
+    body = f'''<g class="ln" style="animation-delay:{delay:.2f}s">
+<path d="{box}" fill="{CYAN}" fill-opacity=".035"/>
+<path d="{box}" fill="none" stroke="{CYAN}" stroke-opacity=".4"/>
+<path d="M{x0+cw-cut} {y0}L{x0+cw} {y0+cut}" stroke="{CYAN}" stroke-width="2"/>
+{emo}
+<text x="{name_x}" y="{y0+34}" font-weight="700" fill="{CYAN}" filter="url(#g)" opacity=".6" style="font-size:14px">{e(title)}</text>
+<text x="{name_x}" y="{y0+34}" font-weight="700" class="cy" style="font-size:14px">{e(title)}</text>
+<text x="{x0+cw-pad}" y="{y0+34}" text-anchor="end" class="dim" style="font-size:12px">{e(count_label)}</text>
+</g>'''
+    # Emoji stay out of `text` so the JetBrains Mono latin subset is not asked for them.
+    text = title + count_label
+    desc = f'{item["name"]}, {count_label}.'
+    if item.get("description"):
+        desc += " " + item["description"]
+    return half_slice(LIST_H, side, body, title=item["name"], desc=desc, text=text)
+
+
+def build_list_spacer(side):
+    """Empty half-row so an odd last card still meets the other rail."""
+    return half_slice(LIST_H, side, "", title="", desc="", text="")
+
+
 # ─────────────────────────────── stats ────────────────────────────────
 AMBER, VIOLET = "#e3b341", "#bc8cff"
 
@@ -405,7 +491,7 @@ def load_stack():
 
 def build_stack(stack=None):
     stack = stack or load_stack()
-    parts = [heading(44, "stack", "// 05"),
+    parts = [heading(44, "stack", "// 06"),
              f'<g class="ln" style="animation-delay:.15s"><text x="{X}" y="96" class="dim"><tspan class="gr">$</tspan> scan --loadout --from erbilnas.com/skills</text></g>']
     y, rowh = 126, 44
     cw = 0.6 * 13          # char advance at 13px
@@ -436,7 +522,7 @@ def build_stack(stack=None):
         y += rowh
         delay += 0.1
     h = up40(y + 10)
-    text = "~/stack// 05$ scan --loadout --from erbilnas.com/skills›" + "".join(c + "".join(i) for c, i in stack)
+    text = "~/stack// 06$ scan --loadout --from erbilnas.com/skills›" + "".join(c + "".join(i) for c, i in stack)
     desc = "Tech stack from erbilnas.com/skills. " + " ".join(f"{c}: {', '.join(i)}." for c, i in stack)
     return slice_svg(h, "\n".join(parts), title="Tech stack", desc=desc, text=text)
 
@@ -452,7 +538,7 @@ ABOUT_PARAS = [
 
 
 def build_about():
-    parts = [heading(44, "about-me", "// 06"),
+    parts = [heading(44, "about-me", "// 07"),
              f'<g class="ln" style="animation-delay:.15s"><text x="{X}" y="96" class="dim"><tspan class="gr">$</tspan> cat ~/about.md <tspan fill="#484f58"># personal lore</tspan></text></g>']
     y = 126
     delay = 0.25
@@ -466,7 +552,7 @@ def build_about():
             delay += 0.06
         y += 12
     h = up40(y + 10)
-    text = "~/about-me// 06$ cat ~/about.md # personal lore" + "".join(ABOUT_PARAS)
+    text = "~/about-me// 07$ cat ~/about.md # personal lore" + "".join(ABOUT_PARAS)
     desc = " ".join(ABOUT_PARAS)
     return slice_svg(h, "\n".join(parts), title="About me", desc=desc, text=text)
 
@@ -707,6 +793,12 @@ def main():
     write("projects.svg", build_projects_head())
     for i, p in enumerate(PROJECTS):
         write(f"card-{p['slug']}.svg", build_card(p, "L" if i % 2 == 0 else "R", 0.3 + i * 0.12, stars))
+    lists = load_lists()
+    write("lists.svg", build_lists_head(lists))
+    for i, item in enumerate(lists):
+        write(f"list-{item['slug']}.svg", build_list_card(item, "L" if i % 2 == 0 else "R", 0.3 + i * 0.08))
+    if len(lists) % 2:
+        write("list-spacer.svg", build_list_spacer("R"))
     write("stack.svg", build_stack(load_stack()))
     write("about.svg", build_about())
     write("footer.svg", build_footer())
