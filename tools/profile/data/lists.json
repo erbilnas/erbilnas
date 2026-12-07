@@ -1,0 +1,79 @@
+[
+  {
+    "name": "🤖 AI Agents & LLM",
+    "description": "Agent skills, Claude Code, local LLMs, MCP servers, browser agents, and tools for building or steering coding agents.",
+    "slug": "ai-agents-llm",
+    "count": 48,
+    "url": "https://github.com/stars/erbilnas/lists/ai-agents-llm"
+  },
+  {
+    "name": "🏠 Self-hosted & Home Lab",
+    "description": "Self-hostable apps and home-lab stacks: analytics, media libraries, monitoring, PaaS, TeslaMate, secrets, and home automation.",
+    "slug": "self-hosted-home-lab",
+    "count": 33,
+    "url": "https://github.com/stars/erbilnas/lists/self-hosted-home-lab"
+  },
+  {
+    "name": "🎮 Games & Gaming",
+    "description": "Game launchers, Steam/Xbox/PlayStation tools, game streaming, visual-novel engines, and game-development resources.",
+    "slug": "games-gaming",
+    "count": 42,
+    "url": "https://github.com/stars/erbilnas/lists/games-gaming"
+  },
+  {
+    "name": "💚 Vue & Nuxt",
+    "description": "Vue 2/3 and Nuxt libraries, official Vue packages, Pinia, forms, i18n, and Vue-oriented starters and boilerplates.",
+    "slug": "vue-nuxt",
+    "count": 35,
+    "url": "https://github.com/stars/erbilnas/lists/vue-nuxt"
+  },
+  {
+    "name": "⚛️ React & Mobile",
+    "description": "React, Next.js, React Native, and related UI, state management, and mobile-app libraries and starters.",
+    "slug": "react-mobile",
+    "count": 25,
+    "url": "https://github.com/stars/erbilnas/lists/react-mobile"
+  },
+  {
+    "name": "🎨 Design & UI",
+    "description": "Design systems, icons, typography, CSS kits, frontend checklists, and open-source design tools like Penpot.",
+    "slug": "design-ui",
+    "count": 23,
+    "url": "https://github.com/stars/erbilnas/lists/design-ui"
+  },
+  {
+    "name": "🖥️ Desktop Apps & Utilities",
+    "description": "Windows, macOS, and Linux utilities: tweaks, file managers, package managers, system tools, and native desktop apps.",
+    "slug": "desktop-apps-utilities",
+    "count": 34,
+    "url": "https://github.com/stars/erbilnas/lists/desktop-apps-utilities"
+  },
+  {
+    "name": "🧰 CLI, Shell & Dev Tools",
+    "description": "Shell prompts, CLIs, Git and release tooling, package managers, bundlers, editors, and everyday developer utilities.",
+    "slug": "cli-shell-dev-tools",
+    "count": 54,
+    "url": "https://github.com/stars/erbilnas/lists/cli-shell-dev-tools"
+  },
+  {
+    "name": "📚 Learning & Resources",
+    "description": "Awesome lists, books, interview prep, roadmaps, architecture notes, and other curated learning resources.",
+    "slug": "learning-resources",
+    "count": 32,
+    "url": "https://github.com/stars/erbilnas/lists/learning-resources"
+  },
+  {
+    "name": "📦 Libraries & Web Platform",
+    "description": "ORMs, HTTP clients, compilers, microfrontends, UI primitives, and general-purpose web and language libraries.",
+    "slug": "libraries-web-platform",
+    "count": 43,
+    "url": "https://github.com/stars/erbilnas/lists/libraries-web-platform"
+  },
+  {
+    "name": "🎬 Media & Creative Tools",
+    "description": "Video and audio tools, image and PDF utilities, music clients, 3D/CAD, and other media or creative apps.",
+    "slug": "media-creative-tools",
+    "count": 16,
+    "url": "https://github.com/stars/erbilnas/lists/media-creative-tools"
+  }
+]

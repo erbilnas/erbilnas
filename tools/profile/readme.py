@@ -1,7 +1,9 @@
-"""Updates dynamic alt text in README.md from data/*.json.
+"""Updates dynamic parts of README.md from data/*.json.
 
 - stats.svg alt text so screen readers get today's numbers
 - contribution-city.svg alt text when calendar data exists
+- the starred-lists block (header + clickable list cards) between
+  <!-- lists:start --> and <!-- lists:end -->
 
 Everything else in the README is left exactly as it is.
 """
@@ -46,6 +48,49 @@ def city_alt(calendar):
     return html.escape(text + ".", quote=True)
 
 
+
+LISTS_START = "<!-- lists:start -->"
+LISTS_END = "<!-- lists:end -->"
+
+
+def lists_alt(item):
+    count = int(item.get("count", 0))
+    label = f"{count} repo" if count == 1 else f"{count} repos"
+    text = f'{item["name"]}, {label}.'
+    if item.get("description"):
+        text += " " + item["description"]
+    return html.escape(text, quote=True)
+
+
+def lists_block(lists):
+    n = len(lists)
+    repos = sum(int(item.get("count", 0)) for item in lists)
+    head_alt = html.escape(f"{n} public GitHub star lists, {repos} repositories.", quote=True)
+    lines = [f'<img src="./assets/lists.svg" width="100%" align="top" alt="{head_alt}">']
+    i = 0
+    while i < len(lists):
+        row = []
+        for item in lists[i:i + 2]:
+            url = html.escape(item["url"], quote=True)
+            slug = item["slug"]
+            row.append(
+                f'<a href="{url}"><img src="./assets/list-{slug}.svg" width="50%" align="top" alt="{lists_alt(item)}"></a>'
+            )
+        if len(row) == 1:
+            row.append('<img src="./assets/list-spacer.svg" width="50%" align="top" alt="">')
+        lines.append("".join(row))
+        i += 2
+    return "\n".join(lines)
+
+
+def replace_lists(readme, lists):
+    if LISTS_START not in readme or LISTS_END not in readme:
+        sys.exit("error: README needs <!-- lists:start --> and <!-- lists:end --> markers")
+    start = readme.index(LISTS_START) + len(LISTS_START)
+    end = readme.index(LISTS_END)
+    return readme[:start] + "\n" + lists_block(lists) + "\n" + readme[end:]
+
+
 def main():
     stats = json.loads((DATA / "stats.json").read_text())
     s = README.read_text()
@@ -59,6 +104,10 @@ def main():
     if cal_file.exists():
         s = re.sub(r'(<img src="\./assets/contribution-city\.svg"[^>]*?alt=")[^"]*(")',
                    lambda mm: mm.group(1) + city_alt(json.loads(cal_file.read_text())) + mm.group(2), s)
+
+    lists_file = DATA / "lists.json"
+    if lists_file.exists():
+        s = replace_lists(s, json.loads(lists_file.read_text()))
 
     README.write_text(s)
     print("README updated")

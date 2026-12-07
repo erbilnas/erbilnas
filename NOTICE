@@ -12,3 +12,10 @@ Licensed under the MIT License (see LICENSE).
 
 Modifications for erbilnas (identity, palette, projects, about panel, and
 workflow branch) Copyright (c) 2026 Erbil Nas.
+
+Emoji graphics
+==============
+
+The files under tools/profile/emoji/ are from Twemoji (https://github.com/twitter/twemoji),
+Copyright (c) 2021 Twitter, Inc. and other contributors, licensed under CC-BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
