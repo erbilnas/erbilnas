@@ -5,33 +5,6 @@
   Layout adapted from georgekobaidze/georgekobaidze (MIT)
 -->
 
-# Erbil Nas
-
-Senior Software Engineer at [Uber](https://www.uber.com) (Trendyol Go by Uber Eats). I build web apps with **Vue**, **Nuxt**, and **TypeScript**, and I run self-hosted tools from Turkey.
-
-**[erbilnas.com](https://erbilnas.com)** · **[LinkedIn](https://www.linkedin.com/in/erbilnas)** · **[X](https://x.com/erbilnas)**
-
-### Featured projects
-
-- [Portfolio](https://erbilnas.com) — personal site ([erbilnas/portfolio](https://github.com/erbilnas/portfolio))
-- [Scripts](https://scripts.erbilnas.com) — browser and CLI script catalog ([erbilnas/scripts](https://github.com/erbilnas/scripts))
-- [Skills](https://skills.erbilnas.com) — agent skills and MCP catalog ([erbilnas/skills](https://github.com/erbilnas/skills))
-- [Nest Concept](https://conceptnest.com.tr) — official website ([erbilnas/nest-concept-web](https://github.com/erbilnas/nest-concept-web))
-
-### Starred lists
-
-- [AI Agents & LLM](https://github.com/stars/erbilnas/lists/ai-agents-llm)
-- [Self-hosted & Home Lab](https://github.com/stars/erbilnas/lists/self-hosted-home-lab)
-- [Games & Gaming](https://github.com/stars/erbilnas/lists/games-gaming)
-- [Vue & Nuxt](https://github.com/stars/erbilnas/lists/vue-nuxt)
-- [React & Mobile](https://github.com/stars/erbilnas/lists/react-mobile)
-- [Design & UI](https://github.com/stars/erbilnas/lists/design-ui)
-- [Desktop Apps & Utilities](https://github.com/stars/erbilnas/lists/desktop-apps-utilities)
-- [CLI, Shell & Dev Tools](https://github.com/stars/erbilnas/lists/cli-shell-dev-tools)
-- [Learning & Resources](https://github.com/stars/erbilnas/lists/learning-resources)
-- [Libraries & Web Platform](https://github.com/stars/erbilnas/lists/libraries-web-platform)
-- [Media & Creative Tools](https://github.com/stars/erbilnas/lists/media-creative-tools)
-
 <p align="center">
 <img src="./assets/header.svg" width="100%" align="top" alt="Erbil Nas — senior software engineer at Uber. Vue frontend, based in Istanbul.">
 <img src="./assets/links.svg" width="100%" align="top" alt="Links">
