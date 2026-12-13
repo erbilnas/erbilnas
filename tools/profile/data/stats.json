@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "year": 2026,
   "created_at": "2015-11-04T17:17:13Z",
   "stars": 362,
@@ -9,7 +9,7 @@
   "commits_all": 583,
   "prs": 286,
   "prs_merged": 267,
-  "streak_current": 3,
+  "streak_current": 0,
   "streak_longest": 4,
   "hackathon_wins": 0,
   "languages": {
