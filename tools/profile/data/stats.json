@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "year": 2026,
   "created_at": "2015-11-04T17:17:13Z",
   "stars": 362,
   "forks": 155,
   "followers": 225,
-  "commits_year": 418,
-  "commits_all": 723,
-  "prs": 327,
-  "prs_merged": 310,
-  "streak_current": 0,
+  "commits_year": 447,
+  "commits_all": 752,
+  "prs": 340,
+  "prs_merged": 321,
+  "streak_current": 1,
   "streak_longest": 4,
   "hackathon_wins": 0,
   "languages": {
-    "TypeScript": 32232966,
-    "JavaScript": 5876374,
+    "TypeScript": 32421619,
+    "JavaScript": 5878750,
     "HTML": 5438799,
-    "Vue": 1199703,
-    "CSS": 245110,
+    "Vue": 1269223,
+    "CSS": 254011,
     "Python": 235638,
     "Swift": 205961,
     "C++": 111023,
@@ -32,7 +32,7 @@
     "Processing": 16270,
     "Mathematica": 15479,
     "HLSL": 13994,
-    "Dockerfile": 8707,
+    "Dockerfile": 9481,
     "C": 7163,
     "Makefile": 845
   },
@@ -71,8 +71,9 @@
     "evox-slack": 0,
     "evox-cursor": 0,
     "skills": 0,
-    "scripts": 0
+    "scripts": 0,
+    "how2": 0
   },
-  "contributions_year": 727,
-  "contributions_all": 1372
+  "contributions_year": 779,
+  "contributions_all": 1424
 }
