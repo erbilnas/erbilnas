@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "year": 2026,
   "created_at": "2015-11-04T17:17:13Z",
-  "stars": 363,
+  "stars": 364,
   "forks": 155,
   "followers": 225,
-  "commits_year": 474,
-  "commits_all": 779,
-  "prs": 363,
-  "prs_merged": 339,
+  "commits_year": 479,
+  "commits_all": 784,
+  "prs": 364,
+  "prs_merged": 344,
   "streak_current": 3,
   "streak_longest": 4,
   "hackathon_wins": 0,
   "languages": {
-    "TypeScript": 32765479,
+    "TypeScript": 32931358,
     "JavaScript": 5879966,
     "HTML": 5438799,
     "Vue": 1269223,
-    "CSS": 270182,
+    "CSS": 278369,
     "Python": 235638,
     "Swift": 205961,
     "C++": 111023,
@@ -25,10 +25,10 @@
     "PHP": 99521,
     "ShaderLab": 80492,
     "C#": 69492,
+    "Astro": 62506,
     "Java": 53811,
     "PLpgSQL": 44769,
     "TeX": 37248,
-    "Astro": 31012,
     "Hack": 22800,
     "Processing": 16270,
     "Mathematica": 15479,
@@ -38,7 +38,7 @@
     "Makefile": 845
   },
   "repo_stars": {
-    "cs-sakaryauniversity": 268,
+    "cs-sakaryauniversity": 269,
     "ieee-extreme-tr-2017": 0,
     "humble-book-bundle": 54,
     "nodejs-chat-application": 1,
@@ -76,6 +76,6 @@
     "how2": 0,
     "atlas": 0
   },
-  "contributions_year": 864,
-  "contributions_all": 1509
+  "contributions_year": 871,
+  "contributions_all": 1516
 }
