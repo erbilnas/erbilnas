@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "year": 2026,
   "created_at": "2015-11-04T17:17:13Z",
-  "stars": 364,
+  "stars": 363,
   "forks": 155,
-  "followers": 225,
+  "followers": 226,
   "commits_year": 479,
   "commits_all": 784,
   "prs": 364,
@@ -38,7 +38,7 @@
     "Makefile": 845
   },
   "repo_stars": {
-    "cs-sakaryauniversity": 269,
+    "cs-sakaryauniversity": 268,
     "ieee-extreme-tr-2017": 0,
     "humble-book-bundle": 54,
     "nodejs-chat-application": 1,
